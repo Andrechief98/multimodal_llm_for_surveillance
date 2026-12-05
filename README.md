@@ -18,14 +18,14 @@ multimodal_llm_for_surveillance/
 ├── compose.yaml
 └── requirements.txt/
 ```
-- `data_analysis/`: Data analysis components.
-- `gazebo_plugins/`: Additional ROS package containing custom Gazebo-related services.
+- `data_analysis/`: raw data, evalaution and computed metrics for the considered experiments.
+- `gazebo_plugins/`: Additional ROS package containing custom Gazebo plugins necessary for the simulated cameras and doors in the environment.
 - `llm_interface/`: LLM interfaces and application code.
-- `matlab_workspace/`: MATLAB workspace containing scripts, models, and related files.
+- `matlab_workspace/`: script for the implemented ILP.
 - `utilities/`: Utilities for ROS simulation, robot, and sensor operations.
-- `Dockerfile`: Instructions for building the development environment image.
-- `compose.yaml`: Configuration for orchestrating the application and its services using Docker Compose.
-- `requirements.txt`: Python dependencies used by the application.
+- `Dockerfile`: Instructions for building the Docker image.
+- `compose.yaml`: Configuration for orchestrating the Docker container and its services using Docker Compose.
+- `requirements.txt`: Python dependencies for application.
 
 
 ## Run with Docker
