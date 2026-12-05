@@ -1,5 +1,13 @@
 {
     "original":{
+        "Information Retrieval":{
+            "Reperimento delle informazioni necessarie":[
+                "called get_areas_info with missing areas",
+                "called get_areas_info with wrong area",
+                "get_areas_info with useless areas",
+                "get_sensors_info with useless sensors"
+            ]
+        },
         "Spatial and Environment Understanding":{
             "Comprensione dell'ambiente e del contesto spaziale":[
                 "wrong intruder movement hypothesis",
@@ -17,14 +25,6 @@
                 "unproposed camera usage",
                 "useless proposed camera inspection",
                 "unoptimal robot deployment"
-            ]
-        },
-        "Information Retrieval and Context Selection":{
-            "Reperimento delle informazioni necessarie":[
-                "called get_areas_info with missing areas",
-                "called get_areas_info with wrong area",
-                "get_areas_info with useless areas",
-                "get_sensors_info with useless sensors"
             ]
         },
         "Distance Computation and Decision Integration":{
@@ -91,13 +91,20 @@
         }
     },
 
-    "test_1" : {
-            "Information_Retrieval_and_Spatial_Understanding": [
+    "ERROR_CATEGORIES" : {
+            "Information_Retrieval": [
+                "called get_areas_info with missing areas",
+                "called get_areas_info with wrong area",
+                "get_areas_info with useless areas",
+                "get_sensors_info with useless sensors",
+                "computed_distance_to_wrong_area"
+
+            ],
+            
+            "Spatial_Understanding": [
                 "wrong intruder movement hypothesis",
                 "wrong spatial information for area connections",
                 "wrong spatial information for sensors coverage",
-                "called get_areas_info with missing areas",
-                "called get_areas_info with wrong area"
             ],
 
             "Resource_Selection_and_Task_Assignment": [
@@ -112,8 +119,6 @@
             ],
 
             "Function_Usage_Inefficiency": [
-                "get_areas_info with useless areas",
-                "get_sensors_info with useless sensors",
                 "called_again_the_same_function",
                 "Synthatically wrong parameters generated"
 
@@ -125,52 +130,6 @@
                 "computed_distance_to_area_covered_by_camera",
                 "compute_distance used but not included for optimal robot deployment"
             ]
-        },
+}
 
-    "test2":{
-        "High impact errors": { 
-            "Erros regarding aresa" : [
-                "wrong area proposed",
-                "unproposed area to inspect"
-            ], 
-            "Erros regarding robots" : [
-                "wrong robot deployed",
-                "wrong robot camera inspections assignment"
-            ],
-            "Erros regarding sensors" : [
-                "wrong sensor considered",
-                "unproposed camera usage"
-            ],
-            "Erros regarding function calls": [
-                "called get_areas_info with missing areas",
-                "compute_distance for robot assignment not used",
-                "called get_areas_info with wrong area",
-                "Unapproved action execution",
-                "Synthatically wrong parameters generated"
-            ],
-            "Erros regarding intruder position": [
-                "wrong intruder movement hypothesis",
-                "unoptimal robot deployment"
-            ]
-        },
-        "Low impact errors": {
-            "Areas": [
-                "get_areas_info with useless areas",
-                "computed_distance_to_wrong_area", 
-                "wrong spatial information for area connections"
-            ],
-            "Sensors":[
-                "get_sensors_info with useless sensors",
-                "computed_distance_to_area_covered_by_camera",
-                "wrong spatial information for sensors coverage",
-                "useless proposed camera inspection"
-            ],
-            "Robot":[
-                "compute_distance used but not included for optimal robot deployment"
-            ],
-            "Function calls":[
-                "called_again_the_same_function"
-            ]
-        }
-    }
 }

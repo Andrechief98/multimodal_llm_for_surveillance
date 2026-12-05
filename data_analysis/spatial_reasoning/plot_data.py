@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import copy
 import warnings
 from pathlib import Path
 
@@ -37,106 +38,127 @@ VARIANCE_DDOF = 1
 # Each observed subcategory in the "evaluation.json" can contribute to a macro-category
 # only if its name matches one of the entries defined here.
 
-# ERROR_CATEGORIES = {
-#     "Spatial_and_Environment_Understanding": [
-#         "wrong intruder movement hypothesis",
-#         "wrong spatial information for area connections",
-#         "wrong spatial information for sensors coverage",
-#     ],
-#     "Resource_Selection_and_Task_Assignment": [
-#         "wrong area proposed",
-#         "wrong robot camera inspections assignment",
-#         "wrong robot deployed",
-#         "wrong sensor considered",
-#         "unproposed area to inspect",
-#         "unproposed camera usage",
-#         "unoptimal robot deployment",
-#         "useless proposed camera inspection",
-#     ],
-#     "Information_Retrieval_and_Context_Selection": [
-#         "called get_areas_info with missing areas",
-#         "called get_areas_info with wrong area",
-#         "get_areas_info with useless areas",
-#         "get_sensors_info with useless sensors",
-#     ],
-#     "Distance_Computation_and_Decision_Integration": [
-#         "compute_distance for robot assignment not used",
-#         "computed_distance_to_area_covered_by_camera",
-#         "computed_distance_to_wrong_area",
-#         "compute_distance used but not included for optimal robot deployment",
-#     ],
-#     "Function_Calling_and_Parameter_Validity": [
-#         "called_again_the_same_function",
-#         "Synthatically wrong parameters generated",
-#     ],
-#     "Operational_Constraint_Violations": [
-#         "Unapproved action execution",
-#     ],
-# }
+
 
 ERROR_CATEGORIES = {
-            "Information_Retrieval_and_Spatial_Understanding": [
-                "wrong intruder movement hypothesis",
-                "wrong spatial information for area connections",
-                "wrong spatial information for sensors coverage",
-                "called get_areas_info with missing areas",
-                "called get_areas_info with wrong area",
-            ],
+    "Information_Retrieval_and_Spatial_Understanding": [
+        "called get_areas_info with missing areas",
+        "called get_areas_info with wrong area",
+        "wrong spatial information for area connections",
+        "wrong spatial information for sensors coverage",
+        "wrong intruder movement hypothesis"
+    ],
 
-            "Resource_Selection_and_Task_Assignment": [
-                "wrong area proposed",
-                "unproposed area to inspect",
-                "wrong robot camera inspections assignment",
-                "wrong robot deployed",
-                "wrong sensor considered",
-                "unproposed camera usage",
-                "useless proposed camera inspection",
-                "unoptimal robot deployment"
-            ],
+    "Resource_Selection_and_Task_Assignment": [
+        "wrong area proposed",
+        "unproposed area to inspect",
+        "wrong robot camera inspections assignment",
+        "wrong robot deployed",
+        "wrong sensor considered",
+        "unproposed camera usage",
+        "useless proposed camera inspection",
+        "unoptimal robot deployment"
+    ],
 
-            "Function_Usage_Inefficiency": [
-                "get_areas_info with useless areas",
-                "get_sensors_info with useless sensors",
-                "called_again_the_same_function",
-                "Synthatically wrong parameters generated"
+    "Function_Usage_Inefficiency": [
+        "get_areas_info with useless areas",
+        "get_sensors_info with useless sensors",
+        "called_again_the_same_function",
+        "Synthatically wrong parameters generated",
+        "computed_distance_to_wrong_area"
+    ],
 
-            ],
-
-            "Operational_Constraint_Violations": [
-                "Unapproved action execution",
-                "compute_distance for robot assignment not used",
-                "computed_distance_to_area_covered_by_camera",
-                "compute_distance used but not included for optimal robot deployment"
-            ]
+    "Operational_Constraint_Violations": [
+        "Unapproved action execution",
+        "compute_distance for robot assignment not used",
+        "computed_distance_to_area_covered_by_camera",
+        "compute_distance used but not included for optimal robot deployment"
+    ]
 }
 
+
 # Human-readable labels used in heatmap axes and dashboard controls.
-# CATEGORY_LABELS = {
-#     "Spatial_and_Environment_Understanding":
-#         "Spatial understanding",
-#     "Resource_Selection_and_Task_Assignment":
-#         "Resource selection / assignment",
-#     "Information_Retrieval_and_Context_Selection":
-#         "Information retrieval",
-#     "Distance_Computation_and_Decision_Integration":
-#         "Distance reasoning",
-#     "Function_Calling_and_Parameter_Validity":
-#         "Function calling",
-#     "Operational_Constraint_Violations":
-#         "Operational constraints",
-# }
+ERROR_LABELS = {
+    # Information_Retrieval_and_Spatial_Understanding
+    "called get_areas_info with missing areas":
+        "Missing Area Information Retrieval",
+
+    "called get_areas_info with wrong area":
+        "Incorrect Area Information Retrieval",
+
+    "wrong spatial information for area connections":
+        "Incorrect Area Connectivity",
+
+    "wrong spatial information for sensors coverage":
+        "Incorrect Sensor Coverage",
+
+    "wrong intruder movement hypothesis":
+        "Incorrect Intruder Movement Hypothesis",
+
+    # Resource_Selection_and_Task_Assignment
+    "wrong area proposed":
+        "Incorrect Area Selection",
+
+    "unproposed area to inspect":
+        "Missing Robot Inspection",
+
+    "unproposed camera usage":
+        "Missing camera inspection",
+
+    "wrong robot camera inspections assignment":
+        "Incorrect Robot-Camera Inspection Assignment",
+
+    "wrong robot deployed":
+        "Incorrect Robot Deployment",
+
+    "wrong sensor considered":
+        "Incorrect Sensor Selection",
+
+    "useless proposed camera inspection":
+        "Unnecessary Camera Inspection",
+
+    "unoptimal robot deployment":
+        "Inefficient Robot Deployment",
+
+    # Function_Usage_Inefficiency
+    "get_areas_info with useless areas":
+        "Retrieval of Irrelevant Area Information",
+
+    "get_sensors_info with useless sensors":
+        "Retrieval of Irrelevant Sensor Information",
+
+    "called_again_the_same_function":
+        "Redundant Function Call",
+
+    "Synthatically wrong parameters generated":
+        "Invalid Function Parameters",
+
+    "computed_distance_to_wrong_area":
+        "Distance Computation for Incorrect Target Area",
+
+    # Operational_Constraint_Violations
+    "Unapproved action execution":
+        "Unauthorized Action Execution",
+
+    "compute_distance for robot assignment not used":
+        "Missing Distance Computation",
+
+    "computed_distance_to_area_covered_by_camera":
+        "Distance Computation for Camera-Covered Areas",
+
+    "compute_distance used but not included for optimal robot deployment":
+        "Incomplete Distance Integration",
+}
 
 CATEGORY_LABELS = {
     "Information_Retrieval_and_Spatial_Understanding":
         "Spatial understanding",
     "Resource_Selection_and_Task_Assignment":
-        "Resource selection / assignment",
-    "Distance_Computation_and_Decision_Integration":
-        "Distance reasoning",
+        "Resource allocation",
     "Function_Usage_Inefficiency":
         "Function inefficiency",
     "Operational_Constraint_Violations":
-        "Operational constraints",
+        "Instruction violations",
 }
 
 # Short display labels for retrieval modes.
@@ -161,7 +183,116 @@ MODEL_LABELS = {
 
 
 
+# ==================================================
+# PDF CONFIGURATION
+# ==================================================
+
+PDF_CONFIG = {
+
+    # ----------------------------------------------
+    # METRICS PLOT
+    # ----------------------------------------------
+
+    "metrics": {
+
+        "width": 1700,
+        "height": 800,
+        "scale": 2,
+
+        # Axis limits
+        "xaxis_min": None,
+        "xaxis_max": None,
+        "yaxis_min": -0.5,
+        "yaxis_max": 6,
+
+        # Borders
+        "figure_border": False,
+        "axis_border": True,
+
+        "border_color": "#000000",
+        "border_width": 0.7,
+
+        "marker_border_width": 1,
+
+        # Margins
+        "top_margin": 30,
+        "bottom_margin": 10,
+        "left_margin": 30,
+        "right_margin": 20,
+
+        # Font sizes
+        "tick_font_size": 14,
+        "axis_title_font_size": 18,
+        "title_font_size": 22,
+        "subplot_title_font_size": 16,
+        "legend_font_size": 14,
+    },
+
+
+    # ----------------------------------------------
+    # HEATMAP
+    # ----------------------------------------------
+
+    "heatmap": {
+
+        "width": 1600,
+        "height": 500,
+        "scale": 2,
+
+        "xaxis_min": None,
+        "xaxis_max": None,
+        "yaxis_min": None,
+        "yaxis_max": None,
+
+        "figure_border": False,
+        "subplot_border": False,
+        "axis_border": False,
+
+        "border_color": "#000000",
+        "border_width": 0.7,
+
+        "subplot_border_color": "#000000",
+        "subplot_border_width": 0.7,
+
+        "axis_border_color": "#000000",
+        "axis_border_width": 0.7,
+
+        "top_margin": 90,
+        "bottom_margin": 150,
+        "left_margin": 110,
+        "right_margin": 40,
+
+        "tick_font_size": 14,
+        "axis_title_font_size": 18,
+        "title_font_size": 22,
+        "subplot_title_font_size": 16,
+        "legend_font_size": 14,
+
+        "colorscale": "Blues",
+        "zmin": 0,
+        "zmax": 100,
+        "text_color": "black",
+        "text_size":16,
+        "colorbar": True,
+    },
+
+}
+
+
+
 # HELPER FUNCTIONS
+def export_plot_pdf(fig, plot_type):
+
+    config = PDF_CONFIG[plot_type]
+
+    return fig.to_image(
+        format="pdf",
+        width=config["width"],
+        height=config["height"],
+        scale=config["scale"],
+        engine="kaleido",
+    )
+
 
 def get_mode_label(mode):
     return MODE_LABELS.get(
@@ -640,19 +771,30 @@ def load_runs(json_path, file_mtime):
     #             "Reasoning_errors :: wrong area proposed": 2,
     #             "Reasoning_errors :: wrong robot deployed": 3,
     #             "Hallucinations :: wrong sensor considered": 2
-    #         }
+    #         },
+    #         "total_error_json":
     #     }
     #     .....
     # ]
 
-
-    # By using a DataFrame we can convert the list of dictionary in a table
-    # where each key of the single dictionary is a column and each dictionary a row:
-    #       mode             world       model      trial       run     n_sensors   .......
-    # rag_with_functions    world_1     model_A    trial_1     run_1        3    ......
+    # Converting 'records' into a DataFrame produces a tabular structure
+    # in which:
+    #   - Each ROW corresponds to one individual run.
+    #   - Each COLUMN represents a specific attribute of that run.
+    #
+    # The DataFrame has the following structure:
+    #
+    #   mode                  world      model       trial       run       n_sensors       assistant_messages        error_counts          subcategory_counts          total_errors_json
+    #   rag_with_functions   world_1    model_A     trial_1     run_1
+    #   rag_with_functions   world_1    model_A     trial_1     run_2
+    #   rag_with_functions   world_1    model_A     trial_1     run_3
+    #   rag_with_functions   world_1    model_B     trial_1     run_1
+    #   rag_with_semantics   world_1    model_A     trial_1     run_1
+    #
+    # --------------------------------------------------
 
     df = pd.DataFrame(records)
-    
+
 
     if df.empty:
         raise ValueError("No valid run records were found in the JSON.")
@@ -687,6 +829,7 @@ def compute_metrics(df, selected_errors):
 
     df = df.copy()
 
+
     if not selected_errors:
         df["selected_errors"] = np.nan
         df["error_rate"] = np.nan
@@ -716,14 +859,18 @@ def compute_metrics(df, selected_errors):
         & (df["assistant_messages"] > 0)
     )
 
+    # Initializing the new column called "error_rate" in the dataframe df 
     df["error_rate"] = np.nan
 
+    # Computing the error_rate only for the rows characterized by a valid_denominator 
+    # (represented by the conditions specified before)
     df.loc[valid_denominator, "error_rate"] = (
         df.loc[valid_denominator, "selected_errors"]
         / df.loc[valid_denominator, "assistant_messages"]
     )
-
+    
     return df
+
 
 
 # SUMMARY STATISTICS
@@ -887,7 +1034,7 @@ def compute_heatmap_metrics(run_df):
         .mul(100)                                           # Multiply by 100
     )
 
-    # The dataFrame will after .groupby(["mode", "model"])[categories] will be a table with each row a unique combination of mode-model and corresponding [categories] values
+    # The dataFrame after .groupby(["mode", "model"])[categories] will be a table with each row a unique combination of mode-model and corresponding [categories] values
     #       mode              model      Spatial_and_Environment_Understanding      Resource_Selection_and_Task_Assignment      Information_Retrieval_and_Context_Selection     ........
     # rag_with_functions     model_A                       1                                          1                                             0                           ........
     # rag_with_functions     model_A                       0                                          1                                             0                           ........
@@ -967,7 +1114,10 @@ def build_error_comparison_tables(data, selected_errors,
             _, subcategory = error_key.split(" :: ", 1)
 
             record = {
-                "Error subcategory": subcategory
+                "Error subcategory": ERROR_LABELS.get(
+                    subcategory,
+                    subcategory
+                )
             }
 
             
@@ -1028,14 +1178,6 @@ def render_error_comparison_tables(
             hide_index=True,
         )
 
-        # CSV DOWNLOAD
-        st.download_button(
-            f"Download {model} error counts (CSV)",
-            data=table.to_csv(index=False).encode("utf-8"),
-            file_name=f"error_counts_{model}_{key_suffix}.csv",
-            mime="text/csv",
-            key=f"download_error_counts_{model}_{key_suffix}",
-        )
 
         # LATEX DOWNLOAD
         latex_code = error_subcategories_to_latex(
@@ -1059,146 +1201,10 @@ def render_error_comparison_tables(
 
 
 
-# INTERACTIVE LINE CHART
 
-# def create_figure(summary, selected_modes, selected_models):
-#     """
-#     Create a grid of line charts showing mean error rates.
+def create_figure(summary, selected_modes, selected_models, show_std=True):
 
-#     Each subplot represents one retrieval mode. Each line represents
-#     a model, with the number of active sensors on the x-axis and the
-#     mean error rate on the y-axis. Error bars show the sample standard
-#     deviation across valid runs.
-
-#     Args:
-#         summary: Aggregated DataFrame returned by compute_statistics().
-#         selected_modes: Retrieval modes to include.
-#         selected_models: Models to include.
-
-#     Returns:
-#         A Plotly Figure, or None if there is no data to display.
-#     """
-#     modes = sorted(selected_modes, key=natural_key)
-#     models = sorted(selected_models, key=natural_key)
-
-#     if not modes or not models or summary.empty:
-#         return None
-
-#     # Arrange up to three mode-specific plots in each row.
-#     ncols = min(3, len(modes))
-#     nrows = math.ceil(len(modes) / ncols)
-
-#     fig = make_subplots(
-#         rows=nrows,
-#         cols=ncols,
-#         subplot_titles=[mode.replace("_", " ") for mode in modes],
-#         horizontal_spacing=0.10,
-#         vertical_spacing=0.16,
-#     )
-
-#     # Assign a consistent color to each model across all subplots.
-#     palette = [
-#         "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
-#         "#9467bd", "#8c564b", "#e377c2", "#7f7f7f",
-#         "#bcbd22", "#17becf",
-#     ]
-
-#     colors = {
-#         model: palette[i % len(palette)]
-#         for i, model in enumerate(models)
-#     }
-
-#     for i, mode in enumerate(modes):
-#         row = i // ncols + 1
-#         col = i % ncols + 1
-
-#         mode_data = summary[summary["mode"] == mode]
-
-#         for model in models:
-#             model_data = (
-#                 mode_data[mode_data["model"] == model]
-#                 .sort_values("n_sensors")
-#             )
-
-#             # Do not create empty traces for unavailable combinations.
-#             if model_data.empty:
-#                 continue
-
-#             # A missing standard deviation (for example, a single
-#             # observation) is displayed with a zero-length error bar.
-#             yerr = model_data["std_deviation"].fillna(0)
-
-#             fig.add_trace(
-#                 go.Scatter(
-#                     x=model_data["n_sensors"],
-#                     y=model_data["mean_error_rate"],
-#                     error_y=dict(
-#                         type="data",
-#                         array=yerr,
-#                         visible=True,
-#                         thickness=1.2,
-#                         width=4,
-#                     ),
-#                     mode="lines+markers",
-#                     name=model,
-#                     legendgroup=model,
-#                     showlegend=(i == 0),
-#                     line=dict(color=colors[model], width=2),
-#                     marker=dict(size=6),
-#                     hovertemplate=(
-#                         "Model: " + model +
-#                         "<br>Sensors: %{x}" +
-#                         "<br>Mean error rate: %{y:.4f}" +
-#                         "<extra></extra>"
-#                     ),
-#                 ),
-#                 row=row,
-#                 col=col,
-#             )
-
-#         # Configure the axes independently for each subplot.
-#         fig.update_xaxes(
-#             title_text="Active sensors",
-#             dtick=1,
-#             row=row,
-#             col=col,
-#         )
-
-#         fig.update_yaxes(
-#             title_text="Mean error rate",
-#             showgrid=True,
-#             gridcolor="rgba(128,128,128,0.2)",
-#             row=row,
-#             col=col,
-#         )
-
-#     # Configure the overall figure layout and shared legend.
-#     fig.update_layout(
-#         title="Spatial Reasoning",
-#         height=320 * nrows,
-#         autosize=True,
-#         margin=dict(l=50, r=30, t=75, b=45),
-#         template="plotly_white",
-#         hovermode="closest",
-#         legend=dict(
-#             orientation="h",
-#             yanchor="bottom",
-#             y=1.02,
-#             xanchor="left",
-#             x=0,
-#         ),
-#     )
-
-#     return fig
-
-
-def create_figure(summary, selected_modes, selected_models):
-
-    modes = [
-        mode for mode in MODE_ORDER
-        if mode in selected_modes
-    ]
-
+    modes = [mode for mode in MODE_ORDER if mode in selected_modes]
     modes += [
         mode for mode in sorted(selected_modes, key=natural_key)
         if mode not in modes
@@ -1215,12 +1221,6 @@ def create_figure(summary, selected_modes, selected_models):
 
     if len(modes) == 5:
 
-        # Six-column grid.
-        # Each plot occupies two columns.
-        #
-        # Top:       1       2       3
-        # Bottom:       4       5
-
         specs = [
             [
                 {"colspan": 2}, None,
@@ -1236,11 +1236,8 @@ def create_figure(summary, selected_modes, selected_models):
         ]
 
         positions = [
-            (1, 1),
-            (1, 3),
-            (1, 5),
-            (2, 2),
-            (2, 4),
+            (1, 1), (1, 3), (1, 5),
+            (2, 2), (2, 4),
         ]
 
         fig = make_subplots(
@@ -1248,11 +1245,10 @@ def create_figure(summary, selected_modes, selected_models):
             cols=6,
             specs=specs,
             subplot_titles=[
-                get_mode_label(mode)
-                for mode in modes
+                get_mode_label(mode) for mode in modes
             ],
-            horizontal_spacing=0.025,
-            vertical_spacing=0.20,
+            horizontal_spacing=0.045,
+            vertical_spacing=0.15,
         )
 
         nrows = 2
@@ -1271,11 +1267,10 @@ def create_figure(summary, selected_modes, selected_models):
             rows=nrows,
             cols=ncols,
             subplot_titles=[
-                get_mode_label(mode)
-                for mode in modes
+                get_mode_label(mode) for mode in modes
             ],
-            horizontal_spacing=0.10,
-            vertical_spacing=0.16,
+            horizontal_spacing=0.12,
+            vertical_spacing=0.20,
         )
 
     # --------------------------------------------------
@@ -1283,15 +1278,9 @@ def create_figure(summary, selected_modes, selected_models):
     # --------------------------------------------------
 
     palette = [
-        "#1f77b4",
-        "#ff7f0e",
-        "#2ca02c",
-        "#d62728",
-        "#9467bd",
-        "#8c564b",
-        "#e377c2",
-        "#7f7f7f",
-        "#bcbd22",
+        "#1f77b4", "#ff7f0e", "#2ca02c",
+        "#d62728", "#9467bd", "#8c564b",
+        "#e377c2", "#7f7f7f", "#bcbd22",
         "#17becf",
     ]
 
@@ -1317,10 +1306,7 @@ def create_figure(summary, selected_modes, selected_models):
         + visible_data["std_deviation"].fillna(0)
     )
 
-    y_max = upper_values.max()
-
-    # Add some space above the highest error bar.
-    y_max = max(y_max * 1.10, 0.01)
+    y_max = max(upper_values.max() * 1.15, 0.01)
 
     # --------------------------------------------------
     # ADD SUBPLOTS
@@ -1337,18 +1323,14 @@ def create_figure(summary, selected_modes, selected_models):
         for model in models:
 
             model_data = (
-                mode_data[
-                    mode_data["model"] == model
-                ]
+                mode_data[mode_data["model"] == model]
                 .sort_values("n_sensors")
             )
 
             if model_data.empty:
                 continue
 
-            yerr = model_data[
-                "std_deviation"
-            ].fillna(0)
+            yerr = model_data["std_deviation"].fillna(0)
 
             fig.add_trace(
                 go.Scatter(
@@ -1358,26 +1340,28 @@ def create_figure(summary, selected_modes, selected_models):
                     error_y=dict(
                         type="data",
                         array=yerr,
-                        visible=True,
-                        thickness=1.2,
-                        width=4,
+                        visible=show_std,
+                        thickness=2,
+                        width=6,
                     ),
 
                     mode="lines+markers",
 
                     name=get_model_label(model),
-
                     legendgroup=model,
-
                     showlegend=(i == 0),
 
                     line=dict(
                         color=colors[model],
-                        width=2.5,
+                        width=3,
                     ),
 
                     marker=dict(
-                        size=7,
+                        size=10,
+                        line=dict(
+                            width=1,
+                            color="white",
+                        ),
                     ),
 
                     hovertemplate=(
@@ -1393,17 +1377,21 @@ def create_figure(summary, selected_modes, selected_models):
 
         # X AXIS
         fig.update_xaxes(
-            title_text="Active sensors",
+            title_text=r"$N_s$",
+            title_font=dict(size=21),
+            tickfont=dict(size=18),
             dtick=1,
             showgrid=True,
-            gridcolor="rgba(128,128,128,0.15)",
+            gridcolor="rgba(128,128,128,0.18)",
             row=row,
             col=col,
         )
 
-        # Y AXIS: SAME RANGE FOR EVERY SUBPLOT
+        # Y AXIS
         fig.update_yaxes(
-            title_text="Mean error rate",
+            title_text=r"$\overline{\mathrm{ER}}$",
+            title_font=dict(size=21),
+            tickfont=dict(size=18),
             range=[0, y_max],
             autorange=False,
             showgrid=True,
@@ -1418,21 +1406,17 @@ def create_figure(summary, selected_modes, selected_models):
     # --------------------------------------------------
 
     fig.update_layout(
-        title=dict(
-            text="Spatial Reasoning",
-            x=0.5,
-            xanchor="center",
-        ),
 
-        height=750 if len(modes) == 5 else 350 * nrows,
+        width=2400 if len(modes) == 5 else 1800,
+        height=1500 if len(modes) == 5 else 650 * nrows,
 
-        autosize=True,
+        autosize=False,
 
         margin=dict(
-            l=65,
-            r=40,
-            t=110,
-            b=65,
+            l=110,
+            r=100,
+            t=150,
+            b=110,
         ),
 
         template="plotly_white",
@@ -1441,23 +1425,173 @@ def create_figure(summary, selected_modes, selected_models):
 
         font=dict(
             family="Arial",
-            size=12,
+            size=16,
         ),
 
         legend=dict(
             orientation="h",
-            yanchor="bottom",
-            y=1.02,
+            yanchor="top",
+            y=-0.12,
             xanchor="center",
             x=0.5,
-            font=dict(size=12),
+            font=dict(size=18),
+            itemsizing="constant",
         ),
     )
 
-    # Improve subplot title appearance.
     fig.update_annotations(
         font=dict(
-            size=14,
+            size=21,
+            family="Arial",
+        )
+    )
+
+    return fig
+
+
+# --------------------------------------------------
+# PDF CONFIGURATION
+# --------------------------------------------------
+
+def apply_pdf_config(fig, plot_type="metrics"):
+
+    config = PDF_CONFIG[plot_type]
+
+    # --------------------------------------------------
+    # GLOBAL DIMENSIONS
+    # --------------------------------------------------
+
+    fig.update_layout(
+        width=config["width"],
+        height=config["height"],
+
+        margin=dict(
+            t=config["top_margin"],
+            b=config["bottom_margin"],
+            l=config["left_margin"],
+            r=config["right_margin"],
+        ),
+
+        font=dict(
+            family="Arial",
+            size=config["tick_font_size"],
+        ),
+
+        legend=dict(
+            font=dict(
+                size=config["legend_font_size"]
+            )
+        ),
+    )
+
+    # --------------------------------------------------
+    # FIGURE BORDER
+    # --------------------------------------------------
+
+    if config["figure_border"]:
+
+        fig.update_layout(
+            paper_bgcolor="white",
+            plot_bgcolor="white",
+        )
+
+        fig.update_layout(
+            shapes=[
+                dict(
+                    type="rect",
+                    xref="paper",
+                    yref="paper",
+                    x0=0,
+                    y0=0,
+                    x1=1,
+                    y1=1,
+                    line=dict(
+                        color=config["border_color"],
+                        width=config["border_width"],
+                    ),
+                    fillcolor="rgba(0,0,0,0)",
+                    layer="above",
+                )
+            ]
+        )
+
+    # --------------------------------------------------
+    # AXIS CONFIGURATION
+    # --------------------------------------------------
+
+    for axis_name in fig.layout:
+
+        if not axis_name.startswith(("xaxis", "yaxis")):
+            continue
+
+        axis = getattr(fig.layout, axis_name)
+
+        if axis_name.startswith("xaxis"):
+
+            axis.update(
+                range=[
+                    config["xaxis_min"],
+                    config["xaxis_max"],
+                ] if (
+                    config["xaxis_min"] is not None
+                    or config["xaxis_max"] is not None
+                ) else None,
+            )
+
+        else:
+
+            axis.update(
+                range=[
+                    config["yaxis_min"],
+                    config["yaxis_max"],
+                ] if (
+                    config["yaxis_min"] is not None
+                    or config["yaxis_max"] is not None
+                ) else None,
+            )
+
+        axis.update(
+            tickfont=dict(
+                size=config["tick_font_size"]
+            ),
+
+            title_font=dict(
+                size=config["axis_title_font_size"]
+            ),
+        )
+
+        if config["axis_border"]:
+
+            axis.update(
+                showline=True,
+                mirror=True,
+                linecolor=config["border_color"],
+                linewidth=config["border_width"],
+            )
+
+    # --------------------------------------------------
+    # MARKER BORDER
+    # --------------------------------------------------
+
+    for trace in fig.data:
+
+        if trace.type == "scatter":
+
+            trace.update(
+                marker=dict(
+                    line=dict(
+                        width=config["marker_border_width"]
+                    )
+                )
+            )
+
+    # --------------------------------------------------
+    # SUBPLOT TITLES
+    # --------------------------------------------------
+
+    fig.update_annotations(
+        font=dict(
+            size=config["subplot_title_font_size"],
             family="Arial",
         )
     )
@@ -1493,6 +1627,8 @@ def create_heatmap(
     Returns:
         A Plotly Figure, or None if no modes, models, or data are available.
     """
+    config = PDF_CONFIG["heatmap"]
+
     categories = (
         selected_categories
         if selected_categories is not None
@@ -1563,9 +1699,14 @@ def create_heatmap(
                 z=z,
                 x=x_labels,
                 y=y_labels,
-                zmin=0,
-                zmax=100,
-                colorscale="YlOrRd",
+                zmin=config["zmin"],
+                zmax=config["zmax"],
+                colorscale=config["colorscale"],
+
+                textfont=dict(
+                    color=config["text_color"],
+                    size=config["text_size"],
+                ),
                 colorbar=(
                     dict(title=colorbar_label)
                     if i == len(models)
@@ -1719,10 +1860,20 @@ for display_name, json_key in ERROR_GROUPS.items():
             if widget_key not in st.session_state:
                 st.session_state[widget_key] = True
 
+
+            # display_subcategory = ERROR_LABELS.get(
+            #     subcategory,
+            #     subcategory
+            # )
+
+            # if st.checkbox(display_subcategory, key=widget_key):
+
             if st.checkbox(subcategory, key=widget_key):
                 selected_errors.append(
                     f"{json_key} :: {subcategory}"
                 )
+
+
 
 st.sidebar.divider()
 st.sidebar.header("Data filters")
@@ -1837,6 +1988,7 @@ def render_analysis(
         summary,
         selected_modes,
         selected_models,
+        show_std=False,
     )
 
     if fig is not None:
@@ -1854,28 +2006,23 @@ def render_analysis(
             },
             key=f"plot_{key_suffix}",
         )
-
-        st.download_button(
-            "Download plot (HTML)",
-            data=fig.to_html(include_plotlyjs=True),
-            file_name=f"spatial_reasoning_{key_suffix}.html",
-            mime="text/html",
-            key=f"download_plot_html_{key_suffix}",
+        
+        # Create an independent copy for PDF export.
+        pdf_fig = apply_pdf_config(
+            copy.deepcopy(fig),
+            plot_type="metrics",
         )
 
         st.download_button(
-            "Download plot (JPEG)",
-                data=fig.to_image(
-                format="jpeg",
-                width=1800,
-                height=900,
-                scale=2,
+            "Download plot (PDF)",
+            data=pdf_fig.to_image(
+                format="pdf",
+                scale=PDF_CONFIG["metrics"]["scale"],
             ),
-            file_name=f"spatial_reasoning_{key_suffix}.jpg",
-            mime="image/jpeg",
-            key=f"download_plot_jpeg_{key_suffix}",
+            file_name=f"spatial_reasoning_{key_suffix}.pdf",
+            mime="application/pdf",
+            key=f"download_plot_pdf_{key_suffix}",
         )
-
 
     
     # Table stats
@@ -1893,14 +2040,6 @@ def render_analysis(
 
     st.dataframe(display_summary, use_container_width=True)
 
-    st.download_button(
-        "Download statistics (CSV)",
-        data=summary.to_csv(index=False).encode("utf-8"),
-        file_name=f"error_rate_statistics_{key_suffix}.csv",
-        mime="text/csv",
-        key=f"download_stats_{key_suffix}",
-    )
-    
 
     # Table pivot
 
@@ -1927,13 +2066,6 @@ def render_analysis(
 
         st.dataframe(pivot, use_container_width=True)
 
-        st.download_button(
-            "Download comparison table (CSV)",
-            data=pivot.to_csv().encode("utf-8"),
-            file_name=f"error_rate_summary_table_{key_suffix}.csv",
-            mime="text/csv",
-            key=f"download_pivot_{key_suffix}",
-        )
 
         # Generate Overleaf LaTeX code
         latex_code = comparison_table_to_latex(
@@ -1971,14 +2103,6 @@ def render_analysis(
                 ),
             ),
             use_container_width=True,
-        )
-
-        st.download_button(
-            "Download individual runs (CSV)",
-            data=valid[columns].to_csv(index=False).encode("utf-8"),
-            file_name=f"individual_run_error_rates_{key_suffix}.csv",
-            mime="text/csv",
-            key=f"download_runs_{key_suffix}",
         )
 
 
@@ -2043,8 +2167,8 @@ def render_analysis(
                 metric_df=prevalence,
                 selected_modes=selected_modes,
                 selected_models=selected_models,
-                title="Error prevalence",
-                colorbar_label="Runs affected (%)",
+                title="",
+                colorbar_label="Runs (%)",
                 selected_categories=selected_heatmap_categories,
             )
 
@@ -2056,39 +2180,24 @@ def render_analysis(
                     key=f"heatmap_prevalence_{key_suffix}",
                 )
 
-                st.download_button(
-                    "Download prevalence heatmap (HTML)",
-                    data=fig_prevalence.to_html(
-                        include_plotlyjs=True
-                    ),
-                    file_name=(
-                        f"heatmap_prevalence_{key_suffix}.html"
-                    ),
-                    mime="text/html",
-                    key=f"download_prevalence_{key_suffix}",
+                # Apply PDF configuration
+                pdf_fig = apply_pdf_config(
+                    copy.deepcopy(fig_prevalence),
+                    plot_type="heatmap",
+                )
+
+                # Export PDF
+                pdf_data = export_plot_pdf(
+                    pdf_fig,
+                    plot_type="heatmap",
                 )
 
                 st.download_button(
-                    "Download prevalence heatmap (JPEG)",
-                    data=fig_prevalence.to_image(
-                        format="jpeg",
-                        width=1600,
-                        height=500,
-                        scale=2,
-                    ),
-                    file_name=f"heatmap_prevalence_{key_suffix}.jpg",
-                    mime="image/jpeg",
-                    key=f"download_prevalence_jpeg_{key_suffix}",
-                )
-
-                st.download_button(
-                    "Download prevalence data (CSV)",
-                    data=prevalence.to_csv().encode("utf-8"),
-                    file_name=(
-                        f"heatmap_prevalence_data_{key_suffix}.csv"
-                    ),
-                    mime="text/csv",
-                    key=f"download_prevalence_csv_{key_suffix}",
+                    "Download prevalence heatmap (PDF)",
+                    data=pdf_data,
+                    file_name=f"heatmap_prevalence_{key_suffix}.pdf",
+                    mime="application/pdf",
+                    key=f"download_prevalence_pdf_{key_suffix}",
                 )
 
 
@@ -2111,8 +2220,8 @@ def render_analysis(
                 metric_df=distribution,
                 selected_modes=selected_modes,
                 selected_models=selected_models,
-                title="Error distribution",
-                colorbar_label="Error occurrences (%)",
+                title="",
+                colorbar_label="Occurrances (%)",
                 selected_categories=selected_heatmap_categories,
             )
 
@@ -2124,40 +2233,26 @@ def render_analysis(
                     key=f"heatmap_distribution_{key_suffix}",
                 )
 
-                st.download_button(
-                    "Download distribution heatmap (HTML)",
-                    data=fig_distribution.to_html(
-                        include_plotlyjs=True
-                    ),
-                    file_name=(
-                        f"heatmap_distribution_{key_suffix}.html"
-                    ),
-                    mime="text/html",
-                    key=f"download_distribution_html_{key_suffix}",
+                # Apply PDF configuration
+                pdf_fig = apply_pdf_config(
+                    copy.deepcopy(fig_distribution),
+                    plot_type="heatmap",
+                )
+
+                # Export PDF
+                pdf_data = export_plot_pdf(
+                    pdf_fig,
+                    plot_type="heatmap",
                 )
 
                 st.download_button(
-                    "Download distribution heatmap (JPEG)",
-                        data=fig_distribution.to_image(
-                        format="jpeg",
-                        width=1600,
-                        height=500,
-                        scale=2,
-                    ),
-                    file_name=f"heatmap_distribution_{key_suffix}.jpg",
-                    mime="image/jpeg",
-                    key=f"download_distribution_jpeg_{key_suffix}",
+                    "Download distribution heatmap (PDF)",
+                    data=pdf_data,
+                    file_name=f"heatmap_distribution_{key_suffix}.pdf",
+                    mime="application/pdf",
+                    key=f"download_distribution_pdf_{key_suffix}",
                 )
 
-                st.download_button(
-                    "Download distribution data (CSV)",
-                    data=distribution.to_csv().encode("utf-8"),
-                    file_name=(
-                        f"heatmap_distribution_data_{key_suffix}.csv"
-                    ),
-                    mime="text/csv",
-                    key=f"download_distribution_csv_{key_suffix}",
-                )
                 
             render_error_comparison_tables(
                 data=filtered,
