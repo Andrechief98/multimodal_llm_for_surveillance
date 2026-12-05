@@ -58,7 +58,7 @@ docker compose run --rm llm_surveillance_container
 ```
 The container is automatically removed when you exit the shell.
 
-## Data visualization
+## Dashboard Data Visualization
 ### Preliminary experiments:
 Navigate to data_analysis folder and run Streamlit dashboard on web browser (enable GUI access before)
 ```bash
