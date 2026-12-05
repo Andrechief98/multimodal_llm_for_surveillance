@@ -1,0 +1,437 @@
+{
+  "ros_publishers": {
+    "robots": {
+      "turtlebot3_1": {
+        "ros_topic": "/turtlebot3_1/move_base_simple/goal"
+      },
+      "turtlebot3_2": {
+        "ros_topic": "/turtlebot3_2/move_base_simple/goal"
+      }
+    }
+  },
+  "ros_subscribers": {
+    "sensors": {
+      "camera_1": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor1/image_raw"
+      },
+      "camera_2": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor2/image_raw"
+      },
+      "camera_3": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor3/image_raw"
+      },
+      "camera_4": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor4/image_raw"
+      },
+      "camera_5": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor5/image_raw"
+      },
+      "camera_6": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor6/image_raw"
+      },
+      "camera_7": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor7/image_raw"
+      },
+      "camera_8": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor8/image_raw"
+      },
+      "camera_9": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor9/image_raw"
+      },
+      "camera_10": {
+        "ros_topic": "/gazebo_multi_camera/camera/camera_sensor10/image_raw"
+      }
+    }
+    },
+  "ros_services": {
+    "actuators": {
+      "door_1": {
+        "ros_service_name": "/door_1_control_service"
+      },
+      "door_2": {
+        "ros_service_name": "/door_2_control_service"
+      },
+      "door_3": {
+        "ros_service_name": "/door_3_control_service"
+      },
+      "door_4": {
+        "ros_service_name": "/door_4_control_service"
+      },
+      "door_5": {
+        "ros_service_name": "/door_5_control_service"
+      },
+      "door_6": {
+        "ros_service_name": "/door_6_control_service"
+      },
+      "door_7": {
+        "ros_service_name": "/door_7_control_service"
+      },
+      "door_8": {
+        "ros_service_name": "/door_8_control_service"
+      },
+      "door_9": {
+        "ros_service_name": "/door_9_control_service"
+      },
+      "door_10": {
+        "ros_service_name": "/door_10_control_service"
+      },
+      "door_11": {
+        "ros_service_name": "/door_11_control_service"
+      },
+      "door_12": {
+        "ros_service_name": "/door_12_control_service"
+      },
+      "door_13": {
+        "ros_service_name": "/door_13_control_service"
+      },
+      "door_14": {
+        "ros_service_name": "/door_14_control_service"
+      }
+    }
+  },
+
+  "areas": {
+    "A": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 5.6,
+          "max": 8.8
+        },
+        "y": {
+          "min": -7.2,
+          "max": 9.1
+        }
+      },
+      "coordinates": {
+        "x": 7.5,
+        "y": 0.6
+      }
+    },
+    "B": {
+      "coordinate_ranges": {
+        "x": {
+          "min": -7.8,
+          "max": 5.6
+        },
+        "y": {
+          "min": 6.2,
+          "max": 9.2
+        }
+      },
+      "coordinates": {
+        "x": 0,
+        "y": 7.6
+      }
+    },
+    "C": {
+      "coordinate_ranges": {
+        "x": {
+          "min": -7.8,
+          "max": 5.6
+        },
+        "y": {
+          "min": 1.7,
+          "max": 4.9
+        }
+      },
+      "coordinates": {
+        "x": 0,
+        "y": 3.3
+      }
+    },
+    "D": {
+      "coordinate_ranges": {
+        "x": {
+          "min": -7.8,
+          "max": 5.6
+        },
+        "y": {
+          "min": -3,
+          "max": 0.35
+        }
+      },
+      "coordinates": {
+        "x": 0,
+        "y": -1.1
+      }
+    },
+    "E": {
+      "coordinate_ranges": {
+        "x": {
+          "min": -7.8,
+          "max": 5.6
+        },
+        "y": {
+          "min": -7.2,
+          "max": -4.15
+        }
+      },
+      "coordinates": {
+        "x": 0,
+        "y": -5.5
+      }
+    },
+    "F": {
+      "coordinate_ranges": {
+        "x": {
+          "min": -7.8,
+          "max": 8.8
+        },
+        "y": {
+          "min": -10.4,
+          "max": -7.2
+        }
+      },
+      "coordinates": {
+        "x": 0,
+        "y": -8.6
+      }
+    },
+    "G": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 9.1,
+          "max": 13.2
+        },
+        "y": {
+          "min": -10.3,
+          "max": -6
+        }
+      },
+      "coordinates": {
+        "x": 11.3,
+        "y": -8
+      }
+    },
+    "H": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 13.6,
+          "max":  18.2
+        },
+        "y": {
+          "min": -10.3,
+          "max": -6
+        }
+      },
+      "coordinates": {
+        "x": 16,
+        "y": -8
+      }
+    },
+    "I": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 18.6,
+          "max":  23
+        },
+        "y": {
+          "min": -10.3,
+          "max": -6
+        }
+      },
+      "coordinates": {
+        "x": 21,
+        "y": -8
+      }
+    },
+    "L": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 27.9,
+          "max":  32
+        },
+        "y": {
+          "min": -10.4,
+          "max": -5
+        }
+      },
+      "coordinates": {
+        "x": 30,
+        "y": -7.5
+      }
+    },
+    "M": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 27.9,
+          "max":  32
+        },
+        "y": {
+          "min": -4.8,
+          "max": 0
+        }
+      },
+      "coordinates": {
+        "x": 30,
+        "y": -2.24
+      }
+    },
+    "N": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 27.9,
+          "max":  32
+        },
+        "y": {
+          "min": 0.4,
+          "max": 4.9
+        }
+      },
+      "coordinates": {
+        "x": 30,
+        "y": 3
+      }
+    },
+    "O": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 24.3,
+          "max":  32
+        },
+        "y": {
+          "min": 5.2,
+          "max": 9.1
+        }
+      },
+      "coordinates": {
+        "x": 28,
+        "y": 7.4
+      }
+    },
+    "P": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 16.4,
+          "max":  24
+        },
+        "y": {
+          "min": 5.2,
+          "max": 9.2
+        }
+      },
+      "coordinates": {
+        "x": 20,
+        "y": 7.4
+      }
+    },
+    "Q": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 8.8,
+          "max": 16.4 
+        },
+        "y": {
+          "min": 5,
+          "max": 9.2
+        }
+      },
+      "coordinates": {
+        "x": 12.5,
+        "y": 7.4
+      }
+    },
+    "R": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 9.1,
+          "max":  23
+        },
+        "y": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "coordinates": {
+        "x": 17,
+        "y": 3.4
+      }
+    },
+    "S": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 23,
+          "max":  27.9
+        },
+        "y": {
+          "min": -10.3,
+          "max": 4.9
+        }
+      },
+      "coordinates": {
+        "x": 26,
+        "y": -2.3
+      }
+    },
+    "T": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 9.2,
+          "max": 23 
+        },
+        "y": {
+          "min": -5.6,
+          "max": -2.2
+        }
+      },
+      "coordinates": {
+        "x": 17,
+        "y": -4
+      }
+    },
+    "U": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 9.1,
+          "max":  13.3
+        },
+        "y": {
+          "min": -2.2,
+          "max": 1.6
+        }
+      },
+      "coordinates": {
+        "x": 11.3,
+        "y": 0
+      }
+    },
+    "V": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 13.6,
+          "max":  17.8
+        },
+        "y": {
+          "min": -2.2,
+          "max": 1.6
+        }
+      },
+      "coordinates": {
+        "x": 15.8,
+        "y": 0
+      }
+    },
+    "Z": {
+      "coordinate_ranges": {
+        "x": {
+          "min": 18.2,
+          "max": 23 
+        },
+        "y": {
+          "min": -2.2,
+          "max": 1.6
+        }
+      },
+      "coordinates": {
+        "x": 20.5,
+        "y": 0
+      }
+    },
+    "OUT":{
+      "coordinates":{
+        "x":30,
+        "y":30
+      }
+    }
+  }
+}
