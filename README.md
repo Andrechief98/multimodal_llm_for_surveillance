@@ -84,7 +84,7 @@ Open a new page in the browser to the link:
 ### 1. Launching Gazebo
 Inside the container, run:
 ```bash
-roslaunch utilities demo_multi_robot.launch
+roslaunch utilities demo_multi_robot.launch  world_id:="1"  modality:="HITL"  teleport_robots:="false"  print_rag_search:="false" llm_model:="gpt-6-luna"
 ```
 
 ### 2. Start the Chainlit application (LLM interface)
