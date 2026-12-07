@@ -54,9 +54,16 @@ xhost +local:docker
 ### 4. Run the container
 Start a new container and open an interactive Bash shell:
 ```bash
-OPENAI_API_KEY="INSERT_YOUR_KEY_HERE" docker compose run --rm llm_surveillance_container 
+docker compose run --rm --name llm_surveillance llm_surveillance_container
 ```
-The container is automatically removed when you exit the shell.
+
+To open additional terminals inside the **same** running container (e.g., to launch other ROS nodes):
+```bash
+docker exec -it llm_surveillance bash
+```
+
+> **Note:** The container is automatically removed when you exit the main shell.
+
 
 ## Dashboard Data Visualization
 ### Preliminary experiments:
@@ -86,6 +93,17 @@ Inside the container, run:
 ```bash
 roslaunch utilities demo_multi_robot.launch  world_id:="1"  modality:="HITL"  teleport_robots:="false"  print_rag_search:="false" llm_model:="gpt-6-luna"
 ```
+
+#### Launch Parameters
+You can customize the simulation by modifying the following arguments:
+
+| Parameter | Default | Options / Description |
+| :--- | :--- | :--- |
+| `world_id` | `"1"` | ID of the Gazebo simulation environment (e.g., `"1"`, `"2"`). |
+| `teleport_robots` | `"false"` | Set to `"true"` to instantly teleport robots instead of navigating. |
+| `print_rag_search` | `"false"` | Set to `"true"` to print RAG retrieval logs in the terminal. |
+| `llm_model` | `"gpt-6-luna"` | OpenAI model name to use (e.g., `"gpt-6-luna"`, `"gpt-4o"`). |
+
 
 ### 2. Start the Chainlit application (LLM interface)
 Open a new terminal in the container:

@@ -74,4 +74,7 @@ WORKDIR ${CATKIN_WS}/src/multimodal_llm_for_surveillance
 EXPOSE 8000 
 EXPOSE 8501
 
+# Ask for OPENAI_API_KEY on first interactive bash login and save it
+RUN printf '\nif [ -z "$OPENAI_API_KEY" ] && [ -t 0 ]; then\n    read -p "Enter your OPENAI_API_KEY: " api_key\n    if [ -n "$api_key" ]; then\n        export OPENAI_API_KEY="$api_key"\n        echo "export OPENAI_API_KEY=\\"$api_key\\"" >> /root/.bashrc\n    fi\nfi\n' >> /root/.bashrc
+
 CMD ["bash"]

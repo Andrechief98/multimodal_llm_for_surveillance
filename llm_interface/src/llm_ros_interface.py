@@ -72,7 +72,7 @@ file_RAG = f"RAG_map{world_id}.json"
 file_prompt = f"prompts_map{world_id}.yaml"
 file_building_plan = f"building_plan_map{world_id}.png"
 file_ROS_info = f"info_map{world_id}.json"
-file_experiments = "experiments.json"
+file_experiments = f"raw_data/experiments_{llm_modality}.json"
 
 # Preparing correct building plan image
 path_building_plan = os.path.join(script_dir, "../config/uploads", file_building_plan)
