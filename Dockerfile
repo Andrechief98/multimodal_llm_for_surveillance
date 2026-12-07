@@ -40,16 +40,16 @@ WORKDIR ${CATKIN_WS}/src
 RUN git clone -b noetic-classic https://github.com/blackcoffeerobotics/gazebo-ros-actor-plugin.git
 
 # Adding folders from current repository
-COPY llm_interface ./llm_for_surveillance/llm_interface
-COPY utilities ./llm_for_surveillance/utilities
-COPY data_analysis ./llm_for_surveillance/data_analysis
-COPY requirements.txt ./llm_for_surveillance/requirements.txt
+COPY llm_interface ./multimodal_llm_for_surveillance/llm_interface
+COPY utilities ./multimodal_llm_for_surveillance/utilities
+COPY data_analysis ./multimodal_llm_for_surveillance/data_analysis
+COPY requirements.txt ./multimodal_llm_for_surveillance/requirements.txt
 
 # Include the additional plugins required by sensors and actuators in the simulation
 COPY gazebo_plugins ./gazebo_plugins
 
 # Install Python dependencies
-WORKDIR ${CATKIN_WS}/src/llm_for_surveillance
+WORKDIR ${CATKIN_WS}/src/multimodal_llm_for_surveillance
 RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
 # Build the Catkin workspace
@@ -68,7 +68,7 @@ RUN echo "export GAZEBO_PLUGIN_PATH=\${GAZEBO_PLUGIN_PATH}:${CATKIN_WS}/devel/li
 
 
 # Default directory for the surveillance application
-WORKDIR ${CATKIN_WS}/src/llm_for_surveillance
+WORKDIR ${CATKIN_WS}/src/multimodal_llm_for_surveillance
 
 # Exposing Chainlit port (8000) and Streamlit port (8501)
 EXPOSE 8000 
