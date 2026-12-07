@@ -67,7 +67,7 @@ docker exec -it llm_surveillance bash
 
 ## Dashboard Data Visualization
 
-> **Note:** The Streamlit dashboard is tested and officially supported on **Google Chrome**. Using **Mozilla Firefox** may cause compatibility or rendering issues.
+> **Note:** The Streamlit dashboard has been tested on **Google Chrome**. Using **Mozilla Firefox** may cause compatibility or rendering issues.
 
 ### Preliminary experiments:
 Navigate to the `data_analysis` folder and run the Streamlit dashboard (make sure GUI access is enabled beforehand):

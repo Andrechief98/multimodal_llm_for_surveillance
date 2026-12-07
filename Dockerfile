@@ -75,6 +75,6 @@ EXPOSE 8000
 EXPOSE 8501
 
 # Ask for OPENAI_API_KEY on first interactive bash login and save it
-RUN printf '\nif [ -f /root/.openai_key ]; then\n    export OPENAI_API_KEY=$(cat /root/.openai_key)\nelif [ -t 0 ]; then\n    read -p "Enter your OPENAI_API_KEY (without quotes): " api_key\n    if [ -n "$api_key" ]; then\n        echo "$api_key" > /root/.openai_key\n        export OPENAI_API_KEY="$api_key"\n    fi\nfi\n'
+RUN printf '\nif [ -z "$OPENAI_API_KEY" ] && [ -t 0 ]; then\n    read -p "Enter your OPENAI_API_KEY: " api_key\n    if [ -n "$api_key" ]; then\n        export OPENAI_API_KEY="$api_key"\n        echo "export OPENAI_API_KEY=\\"$api_key\\"" >> /root/.bashrc\n    fi\nfi\n' >> /root/.bashrc
 
 CMD ["bash"]
