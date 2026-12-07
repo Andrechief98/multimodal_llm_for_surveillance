@@ -38,12 +38,6 @@ find_package(OpenCV REQUIRED)
 include_directories(${catkin_INCLUDE_DIRS} ${GAZEBO_INCLUDE_DIRS})
 
 # Build the plugin library
-add_library(bounding_box_plugin SHARED src/bounding_box_plugin.cpp)
-target_link_libraries(bounding_box_plugin 
-  ${GAZEBO_LIBRARIES} 
-  ${catkin_LIBRARIES}
-)
-
 add_library(door_control_plugin SHARED src/door_control_plugin.cpp)
 target_link_libraries(door_control_plugin 
   ${GAZEBO_LIBRARIES} 
@@ -59,16 +53,11 @@ target_link_libraries(camera_plugin
 
 # Catkin package configuration
 catkin_package(
-  LIBRARIES bounding_box_plugin door_control_plugin camera_plugin # Match the library name
+  LIBRARIES door_control_plugin camera_plugin # Match the library name
   CATKIN_DEPENDS gazebo_ros roscpp geometry_msgs
 )
 
 # Install the library
-install(TARGETS bounding_box_plugin
-  ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-  LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
-)
-
 install(TARGETS door_control_plugin
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
