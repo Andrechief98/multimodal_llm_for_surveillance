@@ -15,11 +15,9 @@ find_package(catkin REQUIRED COMPONENTS
 
 find_package(gazebo REQUIRED)
 
-# Message generation
-add_message_files(FILES ModelBoundingBoxes.msg ActorVelocities.msg)
 
 # Service generation
-add_service_files(FILES retrieveBoundingBoxes.srv doorStringCommand.srv)
+add_service_files(FILES doorStringCommand.srv)
 
 
 generate_messages(DEPENDENCIES std_msgs geometry_msgs)
