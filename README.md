@@ -66,24 +66,26 @@ docker exec -it llm_surveillance bash
 
 
 ## Dashboard Data Visualization
+
+> **Note:** The Streamlit dashboard is tested and officially supported on **Google Chrome**. Using **Mozilla Firefox** may cause compatibility or rendering issues.
+
 ### Preliminary experiments:
-Navigate to data_analysis folder and run Streamlit dashboard on web browser (enable GUI access before)
+Navigate to the `data_analysis` folder and run the Streamlit dashboard (make sure GUI access is enabled beforehand):
 ```bash
-cd /home/ros_ws/src/mutltimodal_llm_for_surveillance/data_analysis/spatial_reasoning && streamlit run plot_data.py 
+cd /home/ros_ws/src/multimodal_llm_for_surveillance/data_analysis/spatial_reasoning && streamlit run plot_data.py 
 ```
-Open a new page in the browser to the link:
+Open a new tab in **Google Chrome** and go to:
 
 [http://localhost:8501](http://localhost:8501)
 
 ### Intruder detection experiments:
-Navigate to data_analysis folder and run Streamlit dashboard on web browser (enable GUI access before)
+Navigate to the `data_analysis` folder and run the Streamlit dashboard (make sure GUI access is enabled beforehand):
 ```bash
-cd /home/ros_ws/src/mutltimodal_llm_for_surveillance/data_analysis/intruder_detection && streamlit run plot_data.py 
+cd /home/ros_ws/src/multimodal_llm_for_surveillance/data_analysis/intruder_detection && streamlit run plot_data.py 
 ```
-Open a new page in the browser to the link:
+Open a new tab in **Google Chrome** and go to:
 
 [http://localhost:8501](http://localhost:8501)
-
 
 
 ## Simulation
