@@ -1587,11 +1587,11 @@ async def false_positive(action: cl.Action):
 @cl.set_starters
 async def set_starters():
     return [
-        cl.Starter(
-            label="Retrieve system state",
-            message="Provide me the system state of the environment",
-            icon="/public/info.svg",
-            ),
+        # cl.Starter(
+        #     label="Retrieve system state",
+        #     message="Provide me the system state of the environment",
+        #     icon="/public/info.svg",
+        #     ),
         cl.Starter(
             label="Test robot deployment",
             message="Send robot 1 in area A",
