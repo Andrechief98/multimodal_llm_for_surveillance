@@ -9,3 +9,4 @@ streamlit-ace==0.1.1
 pandas==2.0.3
 numpy==1.24.4
 plotly==6.5.0
+kaleido==1.4.0
