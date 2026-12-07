@@ -54,7 +54,7 @@ xhost +local:docker
 ### 4. Run the container
 Start a new container and open an interactive Bash shell:
 ```bash
-docker compose run --rm llm_surveillance_container 
+docker OPENAI_API_KEY="INSERT_YOUR_KEY_HERE" compose run --rm llm_surveillance_container 
 ```
 The container is automatically removed when you exit the shell.
 
@@ -90,8 +90,8 @@ roslaunch utilities demo_multi_robot.launch
 ### 2. Start the Chainlit application (LLM interface)
 Open a new terminal in the container:
 ```bash
-cd /llm_for_surveillance/llm_interface/src
-chainlit run surveillance_supervisor_app.py --host 0.0.0.0 --port 8000
+cd /multimodal_llm_for_surveillance/llm_interface/src
+chainlit run llm_ros_interface.py --host 0.0.0.0 --port 8000
 ```
 Once the application starts, open the following address in your browser:
 

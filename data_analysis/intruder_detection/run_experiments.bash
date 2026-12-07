@@ -4,7 +4,7 @@
 world_id="2"
 trial_id="2"
 
-modality="HUMAN"
+modality="HITL"
 teleport_robots="true"
 print_rag_search="false"
 llm_model="gpt-6-luna"
