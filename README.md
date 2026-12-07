@@ -54,7 +54,7 @@ xhost +local:docker
 ### 4. Run the container
 Start a new container and open an interactive Bash shell:
 ```bash
-docker OPENAI_API_KEY="INSERT_YOUR_KEY_HERE" compose run --rm llm_surveillance_container 
+OPENAI_API_KEY="INSERT_YOUR_KEY_HERE" docker compose run --rm llm_surveillance_container 
 ```
 The container is automatically removed when you exit the shell.
 

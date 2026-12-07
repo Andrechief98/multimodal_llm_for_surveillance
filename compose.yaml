@@ -2,7 +2,6 @@ services:
   llm_surveillance_container:
     image: llm-surveillance:latest
     environment:
-      # Takes the value from the user's .env file
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - DISPLAY=$DISPLAY
       - QT_X11_NO_MITSHM=1
